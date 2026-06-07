@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: redis-data-pvc
+  namespace: default
+spec:
+  accessModes:
+  - ReadWriteOnce
+  storageClassName: csi-disk      # 华为云 EVS 云硬盘 StorageClass
+  resources:
+    requests:
+      storage: 10Gi               # 申请10GB存储空间

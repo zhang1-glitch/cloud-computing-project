@@ -1,0 +1,37 @@
+apiVersion: sparkoperator.k8s.io/v1beta2
+kind: SparkApplication
+metadata:
+  name: spark-data-cleaning
+  namespace: default
+spec:
+  type: Python
+  pythonVersion: "3"
+  mode: cluster
+  image: swr.cn-north-4.myhuaweicloud.com/cloud-course-2023112466/pyspark-cleaning:v3
+  imagePullPolicy: IfNotPresent
+  mainApplicationFile: local:///opt/spark/work/data_cleaning.py
+  sparkVersion: "3.4.0"
+  restartPolicy:
+    type: Never
+  driver:
+    cores: 1
+    memory: "2g"
+    serviceAccount: spark
+    env:
+    - name: AWS_ACCESS_KEY_ID
+      value: "HPUA4Q5E1SBG7JAURNMV"
+    - name: AWS_SECRET_ACCESS_KEY
+      value: "eVs9MzKwiImVpc2qY4xocOd3H8kH9YSaC2cs0BpW"
+    - name: AWS_REGION
+      value: "cn-north-4"
+  executor:
+    cores: 1
+    instances: 2
+    memory: "2g"
+    env:
+    - name: AWS_ACCESS_KEY_ID
+      value: "HPUA4Q5E1SBG7JAURNMV"
+    - name: AWS_SECRET_ACCESS_KEY
+      value: "eVs9MzKwiImVpc2qY4xocOd3H8kH9YSaC2cs0BpW"
+    - name: AWS_REGION
+      value: "cn-north-4"

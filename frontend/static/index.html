@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>云计算课程设计</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 50px; text-align: center; }
+        .info { background: #f0f0f0; padding: 20px; border-radius: 10px; display: inline-block; }
+        .status { color: green; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="info">
+        <h1>云计算技术课程设计</h1>
+        <h2>第一部分：云计算平台搭建</h2>
+        <p><strong>学号：</strong>2023112466</p>      
+        <p><strong>姓名：</strong>张思雅</p>             
+        <p><strong>班级：</strong>软件工程3班</p>      
+        <p>后端状态：<span id="status" class="status">检测中...</span></p>
+    </div>
+    <script>
+        fetch('/api/ping')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('status').innerText = data.status;
+            })
+            .catch(error => {
+                document.getElementById('status').innerText = '连接失败';
+            });
+    </script>
+</body>
+</html>
