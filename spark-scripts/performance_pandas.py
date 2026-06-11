@@ -17,7 +17,7 @@ print("正在读取数据...")
 df = pd.read_csv(csv_path, encoding='utf-8')
 print(f"原始数据量: {len(df)} 条")
 
-# 数据清洗（与 A-2 分析3 保持一致）
+# 数据清洗
 print("正在清洗数据...")
 df_clean = df.dropna(subset=['rating_score'])
 df_clean = df_clean[df_clean['year'].notna()]
